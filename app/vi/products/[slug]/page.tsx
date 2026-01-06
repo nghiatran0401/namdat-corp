@@ -262,8 +262,9 @@ export async function generateStaticParams() {
   }))
 }
 
-export default function VietnameseProductDetailPage({ params }: { params: { slug: string } }) {
-  const product = productData[params.slug]
+export default async function VietnameseProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const product = productData[slug]
 
   if (!product) {
     notFound()
@@ -297,6 +298,7 @@ export default function VietnameseProductDetailPage({ params }: { params: { slug
                 src={product.image || "/placeholder.svg"}
                 alt={product.name}
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover"
                 priority
               />

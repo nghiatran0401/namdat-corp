@@ -42,6 +42,36 @@ const newsArticles = [
     image: "/heavy-duty-natural-rubber-blocks-svr-20-packaging.jpg",
     category: "Logistics",
   },
+  {
+    slug: "chat-luong-svr-3l-vuot-troi",
+    title: "Chất lượng SVR 3L Vượt trội: Tiêu chuẩn Quốc tế",
+    excerpt:
+      "SVR 3L của Nam Đạt đạt tiêu chuẩn TCVN 3769:2016 với độ tinh khiết 99.5%. Sản phẩm được các nhà sản xuất lốp xe hàng đầu thế giới tin dùng. Quy trình kiểm soát chất lượng nghiêm ngặt đảm bảo tính nhất quán.",
+    date: "20 Tháng 12, 2024",
+    author: "Bộ phận Chất lượng",
+    image: "/premium-svr-3l-natural-rubber-blocks-warehouse-sta.jpg",
+    category: "Sản phẩm",
+  },
+  {
+    slug: "mo-rong-nha-may-dak-nong",
+    title: "Mở rộng Nhà máy Đắk Nông: Tăng năng suất 30%",
+    excerpt:
+      "Nam Đạt đầu tư 50 tỷ đồng mở rộng cơ sở sản xuất tại Đắk Nông. Nhà máy mới sẽ tăng công suất lên 20.000 tấn/năm. Hệ thống tự động hóa hiện đại giảm chi phí vận hành và nâng cao hiệu quả.",
+    date: "10 Tháng 12, 2024",
+    author: "Bộ phận Sản xuất",
+    image: "/natural-rubber-factory-heritage.jpg",
+    category: "Đầu tư",
+  },
+  {
+    slug: "hop-tac-quoc-te-chau-au",
+    title: "Hợp tác Quốc tế: Mở rộng Thị trường Châu Âu",
+    excerpt:
+      "Nam Đạt ký kết hợp đồng xuất khẩu dài hạn với các đối tác Châu Âu. Sản phẩm cao su Việt Nam đáp ứng tiêu chuẩn REACH và ISO. Thỏa thuận mở ra cơ hội xuất khẩu 5.000 tấn/năm sang thị trường cao cấp.",
+    date: "1 Tháng 12, 2024",
+    author: "Bộ phận Kinh doanh",
+    image: "/industrial-rubber-plantation-aerial-view.jpg",
+    category: "Xuất khẩu",
+  },
 ]
 
 export default function VietnameseNewsPage() {
@@ -61,12 +91,17 @@ export default function VietnameseNewsPage() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto mb-20">
-            <div className="relative aspect-[16/9] rounded-3xl overflow-hidden shadow-2xl">
+            <div className="relative aspect-[16/9] rounded-3xl overflow-hidden shadow-2xl bg-muted">
               <Image
-                src={newsArticles[0].image || "/placeholder.svg"}
+                src={newsArticles[0].image || "/placeholder.jpg"}
                 alt={newsArticles[0].title}
                 fill
-                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover z-0"
+                priority
+                quality={85}
+                unoptimized
+                style={{ position: 'absolute', inset: 0 }}
               />
             </div>
             <div className="space-y-6">
@@ -96,45 +131,50 @@ export default function VietnameseNewsPage() {
           {/* News Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {newsArticles.map((article) => (
-              <Card
-                key={article.slug}
-                className="group overflow-hidden border-none shadow-md hover:shadow-xl transition-all"
-              >
-                <div className="relative h-56 overflow-hidden">
-                  <Image
-                    src={article.image || "/placeholder.svg"}
-                    alt={article.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-primary text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
-                      {article.category}
-                    </span>
+              <Link key={article.slug} href={`/vi/news/${article.slug}`} className="block">
+                <Card
+                  className="group overflow-hidden border-none shadow-md hover:shadow-xl transition-all cursor-pointer h-full"
+                >
+                  <div className="relative h-56 overflow-hidden bg-muted">
+                    <Image
+                      src={article.image || "/placeholder.jpg"}
+                      alt={article.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110 z-0"
+                      quality={85}
+                      unoptimized
+                      style={{ position: 'absolute', inset: 0 }}
+                    />
+                    <div className="absolute top-4 left-4 z-10">
+                      <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-primary text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
+                        {article.category}
+                      </span>
+                    </div>
                   </div>
-                </div>
-                <CardContent className="p-6 space-y-4">
-                  <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="h-3 w-3" />
-                      {article.date}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="h-3 w-3" />5 phút đọc
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold group-hover:text-primary transition-colors line-clamp-2">
-                    {article.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{article.excerpt}</p>
-                  <Button variant="link" className="px-0 font-bold group/link" asChild>
-                    <Link href={`/vi/news/${article.slug}`}>
-                      Xem thêm{" "}
-                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/link:translate-x-1" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
+                  <CardContent className="p-6 space-y-4">
+                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                      <span className="flex items-center gap-1">
+                        <Calendar className="h-3 w-3" />
+                        {article.date}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="h-3 w-3" />5 phút đọc
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold group-hover:text-primary transition-colors line-clamp-2">
+                      {article.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{article.excerpt}</p>
+                    <Button variant="link" className="px-0 font-bold group/link" asChild>
+                      <span>
+                        Xem thêm{" "}
+                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/link:translate-x-1 inline" />
+                      </span>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>

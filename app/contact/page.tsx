@@ -4,13 +4,34 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { MapPin, Phone, Mail, User, Clock, MessageSquare, Building2, Factory, Globe } from "lucide-react"
+import { MapPin, Phone, Mail, User, MessageSquare, Building2, Factory, Globe } from "lucide-react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Contact Us - Nam Đạt Rubber | Global Sales & Inquiries",
   description:
     "Connect with Nam Đạt Rubber's sales team. Headquarters in Ho Chi Minh City and Factory in Dak Nong. Request quotes for SVR 3L, 10, 20 and specialty rubber.",
+  keywords: [
+    "contact Nam Đạt Rubber",
+    "rubber supplier contact",
+    "rubber quote",
+    "Vietnam rubber exporter",
+    "rubber sales",
+  ],
+  openGraph: {
+    title: "Contact Nam Đạt Rubber - Global Sales & Inquiries",
+    description:
+      "Get in touch with our sales team. Request quotes for natural rubber products. Headquarters in Ho Chi Minh City.",
+    type: "website",
+    url: "/contact",
+  },
+  alternates: {
+    canonical: "/contact",
+    languages: {
+      "en-US": "/contact",
+      "vi-VN": "/vi/contact",
+    },
+  },
 }
 
 export default function ContactPage() {
@@ -146,8 +167,14 @@ export default function ContactPage() {
                         </p>
                       </div>
                       <div className="flex gap-3">
-                        <Clock className="h-4 w-4 text-secondary shrink-0 mt-0.5" />
-                        <p className="text-muted-foreground">Hours: 8:00 AM - 5:00 PM (GMT+7)</p>
+                        <User className="h-4 w-4 text-secondary shrink-0 mt-0.5" />
+                        <p className="text-muted-foreground">
+                          Area: <span className="font-semibold text-foreground">8 hectares</span>
+                        </p>
+                      </div>
+                      <div className="flex gap-3">
+                        <Phone className="h-4 w-4 text-secondary shrink-0 mt-0.5" />
+                        <p className="text-muted-foreground">sale@namdatrubber.com</p>
                       </div>
                     </div>
                   </CardContent>

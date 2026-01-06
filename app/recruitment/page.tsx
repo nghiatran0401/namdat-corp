@@ -8,6 +8,27 @@ export const metadata: Metadata = {
   title: "Recruitment - Nam Đạt Rubber | Join Our Team",
   description:
     "Join Nam Đạt Rubber team. We are hiring talented professionals for various positions. Competitive salary and benefits.",
+  keywords: [
+    "rubber industry jobs",
+    "Vietnam rubber jobs",
+    "rubber manufacturing careers",
+    "rubber company jobs",
+    "industrial jobs Vietnam",
+  ],
+  openGraph: {
+    title: "Recruitment - Join Nam Đạt Rubber Team",
+    description:
+      "We are hiring talented professionals for various positions in rubber manufacturing and export. Competitive salary and benefits.",
+    type: "website",
+    url: "/recruitment",
+  },
+  alternates: {
+    canonical: "/recruitment",
+    languages: {
+      "en-US": "/recruitment",
+      "vi-VN": "/vi/recruitment",
+    },
+  },
 }
 
 const jobListings = [
@@ -215,18 +236,7 @@ export default function RecruitmentPage() {
                     </div>
                   </div>
 
-                  <p className="text-muted-foreground mb-4">{job.description}</p>
-
-                  <div className="mb-6">
-                    <h4 className="font-semibold mb-2">Key Requirements:</h4>
-                    <ul className="text-sm space-y-1 text-muted-foreground">
-                      {job.requirements.slice(0, 3).map((req, i) => (
-                        <li key={i} className="flex gap-2">
-                          <span className="text-primary">•</span> {req}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <p className="text-muted-foreground mb-6">{job.description}</p>
 
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-muted-foreground">

@@ -79,43 +79,47 @@ export default function VietnameseProductsPage() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {products.map((product) => (
-              <Card
+            {products.map((product, index) => (
+              <Link
                 key={product.id}
-                className="group overflow-hidden hover:shadow-xl transition-all border-2 hover:border-primary/50"
+                href={`/vi/products/${product.id}`}
+                className="block"
               >
-                <div className="relative h-64 overflow-hidden bg-muted">
-                  <Image
-                    src={product.image || "/placeholder.svg"}
-                    alt={product.name}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute top-4 left-4 px-3 py-1 bg-primary text-primary-foreground text-xs font-bold rounded-full">
-                    {product.category}
+                <Card className="group overflow-hidden hover:shadow-xl transition-all border-2 hover:border-primary/50 cursor-pointer h-full">
+                  <div className="relative h-64 overflow-hidden bg-muted">
+                    <Image
+                      src={product.image || "/placeholder.svg"}
+                      alt={product.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      quality={85}
+                      priority={index < 3}
+                    />
+                    <div className="absolute top-4 left-4 px-3 py-1 bg-primary text-primary-foreground text-xs font-bold rounded-full">
+                      {product.category}
+                    </div>
                   </div>
-                </div>
-                <CardContent className="p-6 space-y-4">
-                  <div>
-                    <h3 className="text-2xl font-bold mb-2">{product.name}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{product.description}</p>
-                  </div>
-                  <ul className="space-y-2">
-                    {product.features.map((feature) => (
-                      <li key={feature} className="flex items-center gap-2 text-sm">
-                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
-                        <span className="text-muted-foreground">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Button asChild className="w-full mt-4 group/btn">
-                    <Link href={`/vi/products/${product.id}`}>
+                  <CardContent className="p-6 space-y-4">
+                    <div>
+                      <h3 className="text-2xl font-bold mb-2">{product.name}</h3>
+                      <p className="text-muted-foreground leading-relaxed">{product.description}</p>
+                    </div>
+                    <ul className="space-y-2">
+                      {product.features.map((feature) => (
+                        <li key={feature} className="flex items-center gap-2 text-sm">
+                          <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+                          <span className="text-muted-foreground">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Button className="w-full mt-4 group/btn pointer-events-none">
                       Xem chi tiết
                       <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>

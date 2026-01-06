@@ -44,8 +44,10 @@ export default function VietnameseFactoryPage() {
           src="/rubber-manufacturing-factory-machinery.jpg"
           alt="Nhà máy cao su Nam Đạt"
           fill
+          sizes="100vw"
           className="object-cover opacity-50"
           priority
+          quality={90}
         />
         <div className="container relative z-10 mx-auto px-4 text-center">
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 uppercase">Quy trình sản xuất</h1>
@@ -56,13 +58,26 @@ export default function VietnameseFactoryPage() {
       </section>
 
       <section className="py-24">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-12 space-y-4">
+            <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-primary">Cơ sở Đắk Nông</h2>
+            <h3 className="text-4xl font-bold tracking-tight sm:text-5xl uppercase">Chất lượng & Quy mô</h3>
+          </div>
+          
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-primary">Cơ sở Đắk Nông</h2>
-                <h3 className="text-4xl font-bold tracking-tight sm:text-5xl uppercase">Chất lượng & Quy mô</h3>
+            <div className="relative">
+              <div className="absolute -inset-4 bg-secondary/5 rounded-3xl rotate-2"></div>
+              <div className="relative aspect-square overflow-hidden rounded-2xl shadow-2xl">
+                <Image
+                  src="/rubber-manufacturing-factory-machinery.jpg"
+                  alt="Nhà máy cao su Nam Đạt tại Đắk Nông"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
               </div>
+            </div>
+            <div className="space-y-8">
               <p className="text-lg text-muted-foreground leading-relaxed">
                 Được thành lập vào năm 2016, nhà máy của chúng tôi tại Thôn 1, Phường Cư Knia, Huyện Cư Jút đại diện cho
                 cam kết của chúng tôi về sự xuất sắc trong công nghiệp.
@@ -83,7 +98,7 @@ export default function VietnameseFactoryPage() {
       </section>
 
       <section className="py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
             <h2 className="text-3xl font-bold uppercase">Quy trình xử lý</h2>
             <p className="text-lg text-muted-foreground">

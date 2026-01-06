@@ -1,0 +1,32 @@
+/*
+Theme Name: namdatrubber
+Theme URI: https://namdatrubber.com/
+Author: the namdatrubber team
+Author URI: https://namdatrubber.com/
+Description: namdatrubber is a modernized take on an ever-popular WordPress layout — the horizontal masthead with an optional right sidebar that works perfectly for blogs and websites. It has custom color options with beautiful default color schemes, a harmonious fluid grid using a mobile-first approach, and impeccable polish in every detail. namdatrubber will make your WordPress look beautiful everywhere.
+Version: 1.5
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Tags: one-column, two-columns, right-sidebar, accessibility-ready, custom-background, custom-colors, custom-header, custom-menu, editor-style, featured-images, flexible-header, microformats, post-formats, rtl-language-support, sticky-post, threaded-comments, translation-ready, blog
+Text Domain: namdatrubber
+
+This theme, like WordPress, is licensed under the GPL.
+Use it to make something cool, have fun, and share what you've learned with others.
+*/
+#wp-admin-bar-vnex {
+    display:none !important;
+}
+.wpcf7-spinner {
+    display: none;
+}
+
+.wpcf7 p {
+    margin-bottom: 0;
+}
+
+.group input[type="file"] {
+    border: none;
+    line-height: normal;
+    padding: 0;
+    border-radius: 0;
+}

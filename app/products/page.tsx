@@ -9,6 +9,32 @@ export const metadata: Metadata = {
   title: "Natural Rubber Products - SVR 3L, SVR 10, SVR 20, CV | Nam Đạt Rubber",
   description:
     "High-quality technical grade natural rubber products including SVR 3L, SVR 10, SVR 20, CV 50/60, and compound mixtures. Manufactured in Vietnam to TCVN 3769:2016 standards.",
+  keywords: [
+    "natural rubber products",
+    "SVR 3L",
+    "SVR 10",
+    "SVR 20",
+    "CV50",
+    "CV60",
+    "compound rubber",
+    "rubber blocks",
+    "TCVN 3769:2016",
+    "rubber catalog",
+  ],
+  openGraph: {
+    title: "Natural Rubber Products Catalog - Nam Đạt Rubber",
+    description:
+      "Browse our complete range of natural rubber products. SVR 3L, SVR 10, SVR 20, CV50, CV60, and Compound mixtures. TCVN 3769:2016 certified.",
+    type: "website",
+    url: "/products",
+  },
+  alternates: {
+    canonical: "/products",
+    languages: {
+      "en-US": "/products",
+      "vi-VN": "/vi/products",
+    },
+  },
 }
 
 const products = [
@@ -16,7 +42,7 @@ const products = [
     id: "svr-3l",
     name: "Natural Rubber SVR 3L",
     shortName: "SVR 3L",
-    image: "/placeholder.svg?key=d22li",
+    image: "/premium-yellow-natural-rubber-blocks-svr-3l-stacke.jpg",
     description: "Premium bright yellow rubber processed from fresh field latex. Known for high elasticity and purity.",
     features: ["Light color", "High level of purity", "High elasticity and elongation", "Good aging resistance"],
     category: "Premium Grade",
@@ -25,7 +51,7 @@ const products = [
     id: "svr-10",
     name: "Natural Rubber SVR 10",
     shortName: "SVR 10",
-    image: "/placeholder.svg?key=0iij0",
+    image: "/industrial-natural-rubber-blocks-svr-10-manufactur.jpg",
     description: "Versatile industrial grade processed from field coagulum. Excellent balance of cost and performance.",
     features: ["Light color", "High level of purity", "High elasticity and elongation", "Good aging resistance"],
     category: "Industrial Grade",
@@ -34,7 +60,7 @@ const products = [
     id: "svr-20",
     name: "Natural Rubber SVR 20",
     shortName: "SVR 20",
-    image: "/placeholder.svg?key=9afw3",
+    image: "/heavy-duty-natural-rubber-blocks-svr-20-packaging.jpg",
     description: "Robust industrial grade for heavy-duty applications requiring high abrasion resistance.",
     features: ["Light color", "High level of purity", "High elasticity and elongation", "Good aging resistance"],
     category: "Industrial Grade",
@@ -43,7 +69,7 @@ const products = [
     id: "svr-cv-50",
     name: "Natural Rubber SVR CV 50",
     shortName: "CV 50",
-    image: "/placeholder.svg?key=w56ww",
+    image: "/constant-viscosity-natural-rubber-cv-50-blocks.jpg",
     description: "Constant viscosity rubber with stable viscosity properties for specialized applications.",
     features: ["Stable viscosity", "High flexibility", "Good adhesion", "Excellent processing properties"],
     category: "Specialty Grade",
@@ -52,7 +78,7 @@ const products = [
     id: "svr-cv-60",
     name: "Natural Rubber SVR CV 60",
     shortName: "CV 60",
-    image: "/placeholder.svg?key=ug8jn",
+    image: "/constant-viscosity-natural-rubber-cv-60-manufactur.jpg",
     description: "Premium constant viscosity grade for applications requiring precise viscosity control.",
     features: ["Stable viscosity", "High flexibility", "Good adhesion", "Excellent processing properties"],
     category: "Specialty Grade",
@@ -61,7 +87,7 @@ const products = [
     id: "compound-mixture",
     name: "Compound - Mixture Rubber",
     shortName: "Compound",
-    image: "/placeholder.svg?key=7rb0m",
+    image: "/compound-mixture-rubber-custom-blend-industrial.jpg",
     description: "Engineered mixture of natural and synthetic rubber for specific industrial requirements.",
     features: ["Custom formulations", "Optimized properties", "Cost-effective", "Consistent quality"],
     category: "Custom Grade",
@@ -83,45 +109,49 @@ export default function ProductsPage() {
 
       {/* Product Grid */}
       <section className="py-20">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {products.map((product) => (
-              <Card
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            {products.map((product, index) => (
+              <Link
                 key={product.id}
-                className="group overflow-hidden hover:shadow-xl transition-all border-2 hover:border-primary/50"
+                href={`/products/${product.id}`}
+                className="block"
               >
-                <div className="relative h-64 overflow-hidden bg-muted">
-                  <Image
-                    src={product.image || "/placeholder.svg"}
-                    alt={product.name}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute top-4 left-4 px-3 py-1 bg-primary text-primary-foreground text-xs font-bold rounded-full">
-                    {product.category}
+                <Card className="group overflow-hidden hover:shadow-xl transition-all border-2 hover:border-primary/50 cursor-pointer h-full">
+                  <div className="relative h-64 overflow-hidden bg-muted">
+                    <Image
+                      src={product.image || "/placeholder.svg"}
+                      alt={product.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      quality={85}
+                      priority={index < 3}
+                    />
+                    <div className="absolute top-4 left-4 px-3 py-1 bg-primary text-primary-foreground text-xs font-bold rounded-full">
+                      {product.category}
+                    </div>
                   </div>
-                </div>
-                <CardContent className="p-6 space-y-4">
-                  <div>
-                    <h3 className="text-2xl font-bold mb-2">{product.name}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{product.description}</p>
-                  </div>
-                  <ul className="space-y-2">
-                    {product.features.map((feature) => (
-                      <li key={feature} className="flex items-center gap-2 text-sm">
-                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
-                        <span className="text-muted-foreground">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Button asChild className="w-full mt-4 group/btn">
-                    <Link href={`/products/${product.id}`}>
+                  <CardContent className="p-6 space-y-4">
+                    <div>
+                      <h3 className="text-2xl font-bold mb-2">{product.name}</h3>
+                      <p className="text-muted-foreground leading-relaxed">{product.description}</p>
+                    </div>
+                    <ul className="space-y-2">
+                      {product.features.map((feature) => (
+                        <li key={feature} className="flex items-center gap-2 text-sm">
+                          <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+                          <span className="text-muted-foreground">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Button className="w-full mt-4 group/btn pointer-events-none">
                       View Details
                       <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>

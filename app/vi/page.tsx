@@ -4,7 +4,9 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { ShieldCheck, Factory, Leaf, Users, Award, Zap, TrendingUp, Globe, ArrowRight } from "lucide-react"
 
-export const metadata = {
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
   title: "Nam Đạt Rubber - Nhà sản xuất cao su thiên nhiên hàng đầu Việt Nam",
   description:
     "Nhà sản xuất cao su thiên nhiên hàng đầu Việt Nam. Xuất khẩu 30+ quốc gia. SVR 3L, SVR 10, SVR 20, CV50, CV60, Hỗn hợp. Sản lượng 15.000 tấn/năm. Đạt chuẩn TCVN 3769:2016.",
@@ -18,56 +20,83 @@ export const metadata = {
     "nhà sản xuất cao su",
     "Việt Nam",
     "xuất khẩu cao su",
-    "TCVN",
+    "TCVN 3769:2016",
+    "cao su công nghiệp",
+    "sản xuất cao su",
   ],
+  openGraph: {
+    title: "Nam Đạt Rubber - Nhà sản xuất cao su thiên nhiên hàng đầu Việt Nam",
+    description:
+      "Nhà sản xuất cao su thiên nhiên hàng đầu Việt Nam. Xuất khẩu 30+ quốc gia. Sản lượng 15.000 tấn/năm.",
+    type: "website",
+    locale: "vi_VN",
+    url: "/vi",
+    images: [
+      {
+        url: "/industrial-rubber-plantation-aerial-view.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Nam Đạt Rubber - Vườn cao su thiên nhiên",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/vi",
+    languages: {
+      "en-US": "/",
+      "vi-VN": "/vi",
+    },
+  },
 }
 
 export default function VietnameseHomePage() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-[90vh] min-h-[700px] flex items-center justify-center overflow-hidden bg-black">
+      <section className="relative h-[85vh] min-h-[600px] sm:min-h-[700px] flex items-center justify-center overflow-hidden bg-black">
         <Image
           src="/industrial-rubber-plantation-aerial-view.jpg"
           alt="Vườn cao su thiên nhiên Nam Đạt tại Đắk Nông"
           fill
           className="object-cover opacity-50 scale-105 animate-in fade-in duration-1000"
           priority
+          sizes="100vw"
+          quality={90}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-background"></div>
 
-        <div className="container relative z-10 px-4 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 backdrop-blur-md mb-8">
-            <Globe className="h-4 w-4 text-accent" />
-            <span className="text-xs font-bold uppercase tracking-wider text-white/90">
-              Xuất khẩu 30+ quốc gia • Đạt chuẩn TCVN 3769:2016
+        <div className="container relative z-10 px-4 sm:px-6 text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 sm:px-4 backdrop-blur-md mb-6 sm:mb-8">
+            <Globe className="h-3 w-3 sm:h-4 sm:w-4 text-accent shrink-0" />
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/90 leading-tight">
+              <span className="hidden sm:inline">Xuất khẩu 30+ quốc gia • </span>Đạt chuẩn TCVN 3769:2016
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight text-white text-balance leading-tight">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-4 sm:mb-6 tracking-tight text-white text-balance leading-[1.1]">
             Cao Su Thiên Nhiên <br />
             <span className="text-accent italic font-light">Phát Triển Bền Vững</span>
           </h1>
 
-          <p className="text-lg md:text-xl text-white/85 mb-12 max-w-2xl mx-auto leading-relaxed font-light">
+          <p className="text-base sm:text-lg md:text-xl text-white/85 mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed font-light px-4">
             Nam Đạt là nhà sản xuất cao su thiên nhiên hàng đầu Việt Nam với công nghệ tiên tiến, cam kết đối với tương
             lai bền vững và chất lượng quốc tế. Sản lượng 15.000 tấn/năm, phục vụ 30+ quốc gia trên toàn thế giới.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <Button
               size="lg"
-              className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8 py-6 text-lg shadow-xl"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg shadow-xl h-12 sm:h-14 w-full sm:w-auto"
               asChild
             >
-              <Link href="/vi/products" className="flex items-center gap-2">
-                Khám phá sản phẩm <ArrowRight className="h-5 w-5" />
+              <Link href="/vi/products" className="flex items-center justify-center gap-2">
+                Khám phá sản phẩm <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
               </Link>
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="bg-white/10 backdrop-blur-md border-white/20 hover:bg-white/20 text-white font-bold px-8 py-6 text-lg"
+              className="bg-white/10 backdrop-blur-md border-white/20 hover:bg-white/20 text-white font-bold px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg h-12 sm:h-14 w-full sm:w-auto"
               asChild
             >
               <Link href="/vi/contact">Yêu cầu báo giá</Link>
@@ -77,8 +106,8 @@ export default function VietnameseHomePage() {
       </section>
 
       {/* Impact Metrics */}
-      <section className="relative z-20 -mt-16 container mx-auto px-4 mb-24">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-2xl border border-border/50 bg-background shadow-2xl overflow-hidden">
+      <section className="relative z-20 -mt-12 sm:-mt-16 container mx-auto px-4 sm:px-6 mb-16 sm:mb-20 md:mb-24">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 rounded-xl sm:rounded-2xl border border-border/50 bg-background shadow-xl sm:shadow-2xl overflow-hidden">
           {[
             { value: "10+", label: "Năm kinh nghiệm", icon: Award },
             { value: "15.000", label: "Tấn/năm sản lượng", icon: TrendingUp },
@@ -89,11 +118,11 @@ export default function VietnameseHomePage() {
             return (
               <div
                 key={i}
-                className="flex flex-col items-center justify-center bg-background p-6 md:p-8 text-center border-r border-border/30 last:border-r-0 hover:bg-muted/40 transition-all"
+                className="flex flex-col items-center justify-center bg-background p-4 sm:p-6 md:p-8 text-center border-r border-border/30 last:border-r-0 hover:bg-muted/40 transition-all"
               >
-                <Icon className="h-6 w-6 text-primary mb-3" />
-                <p className="text-3xl md:text-4xl font-bold text-primary mb-1">{stat.value}</p>
-                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{stat.label}</p>
+                <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-primary mb-2 sm:mb-3" />
+                <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-primary mb-1">{stat.value}</p>
+                <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-muted-foreground leading-tight px-1">{stat.label}</p>
               </div>
             )
           })}
@@ -101,20 +130,20 @@ export default function VietnameseHomePage() {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className="py-24 bg-background">
-        <div className="container px-4 mx-auto max-w-6xl">
-          <div className="max-w-3xl mx-auto text-center mb-20">
-            <p className="text-sm font-bold uppercase tracking-widest text-primary mb-4">Tại sao chọn Nam Đạt</p>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance leading-tight">
+      <section className="py-16 sm:py-20 md:py-24 bg-background">
+        <div className="container px-4 sm:px-6 mx-auto max-w-6xl">
+          <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16 md:mb-20">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-primary mb-3 sm:mb-4">Tại sao chọn Nam Đạt</p>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 text-balance leading-tight">
               Đối tác tin cậy cho sản xuất cao cấp
             </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
               Với 10+ năm kinh nghiệm, chúng tôi cung cấp cao su thiên nhiên chất lượng quốc tế cho các nhà sản xuất
               toàn cầu
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {[
               {
                 icon: Award,
@@ -200,7 +229,7 @@ export default function VietnameseHomePage() {
 
       {/* Products Showcase */}
       <section className="py-24">
-        <div className="container px-4 text-center max-w-6xl">
+        <div className="container mx-auto px-4 text-center max-w-6xl">
           <p className="text-sm font-bold uppercase tracking-widest text-primary mb-4">Sản phẩm chính</p>
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">Cao su thiên nhiên đạt chuẩn quốc tế</h2>
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground mb-12 leading-relaxed">
@@ -217,7 +246,12 @@ export default function VietnameseHomePage() {
 
       {/* Factory Showcase */}
       <section className="py-24 bg-muted/30">
-        <div className="container px-4 max-w-6xl">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-12 space-y-4">
+            <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-primary">Nhà máy hiện đại</h2>
+            <h3 className="text-4xl font-bold tracking-tight sm:text-5xl">Cơ sở sản xuất tiên tiến</h3>
+          </div>
+          
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="relative">
               <div className="absolute -inset-4 bg-secondary/5 rounded-3xl rotate-2"></div>
@@ -226,16 +260,13 @@ export default function VietnameseHomePage() {
                   src="/rubber-manufacturing-factory-machinery.jpg"
                   alt="Nhà máy sản xuất cao su Nam Đạt tại Đắk Nông"
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover hover:scale-105 transition-transform duration-700"
                 />
               </div>
             </div>
 
             <div className="space-y-8">
-              <div className="space-y-4">
-                <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-primary">Nhà máy hiện đại</h2>
-                <h3 className="text-4xl font-bold tracking-tight sm:text-5xl">Cơ sở sản xuất tiên tiến</h3>
-              </div>
 
               <p className="text-lg text-muted-foreground leading-relaxed">
                 Nhà máy Nam Đạt được xây dựng vào năm 2016, nằm tại Thôn 1, Phường Cư Knia, Huyện Cư Jút, Tỉnh Đắk Nông.
@@ -268,7 +299,7 @@ export default function VietnameseHomePage() {
 
       {/* Call to Action */}
       <section className="py-24 bg-background">
-        <div className="container px-4 text-center max-w-6xl">
+        <div className="container mx-auto px-4 text-center max-w-6xl">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">Cần tư vấn về cao su?</h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-12">
             Liên hệ với đội ngũ chuyên gia Nam Đạt ngay hôm nay. Chúng tôi sẵn sàng hỗ trợ bạn tìm giải pháp cao su tốt

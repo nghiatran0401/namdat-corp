@@ -9,6 +9,27 @@ export const metadata: Metadata = {
   title: "Latest News & Industry Updates | Nam Đạt Rubber",
   description:
     "Stay updated with the latest news, market trends, and industrial updates from the Vietnamese natural rubber industry and Nam Đạt Rubber's operations.",
+  keywords: [
+    "rubber industry news",
+    "natural rubber market",
+    "Vietnam rubber industry",
+    "rubber market trends",
+    "rubber export news",
+  ],
+  openGraph: {
+    title: "Latest News & Industry Updates - Nam Đạt Rubber",
+    description:
+      "Stay updated with the latest news, market trends, and industrial updates from the Vietnamese natural rubber industry.",
+    type: "website",
+    url: "/news",
+  },
+  alternates: {
+    canonical: "/news",
+    languages: {
+      "en-US": "/news",
+      "vi-VN": "/vi/news",
+    },
+  },
 }
 
 const newsArticles = [
@@ -42,6 +63,36 @@ const newsArticles = [
     image: "/heavy-duty-natural-rubber-blocks-svr-20-packaging.jpg",
     category: "Logistics",
   },
+  {
+    slug: "svr-3l-premium-quality",
+    title: "SVR 3L Premium Quality: Meeting International Standards",
+    excerpt:
+      "Nam Dat's SVR 3L meets TCVN 3769:2016 standards with 99.5% purity. The product is trusted by leading tire manufacturers worldwide. Strict quality control processes ensure consistency across all batches.",
+    date: "December 20, 2024",
+    author: "Quality Department",
+    image: "/premium-svr-3l-natural-rubber-blocks-warehouse-sta.jpg",
+    category: "Products",
+  },
+  {
+    slug: "dak-nong-factory-expansion",
+    title: "Dak Nong Factory Expansion: 30% Production Increase",
+    excerpt:
+      "Nam Dat invests 50 billion VND to expand production facility in Dak Nong. The new factory will increase capacity to 20,000 tons per year. Modern automation systems reduce operating costs and improve efficiency.",
+    date: "December 10, 2024",
+    author: "Production Department",
+    image: "/natural-rubber-factory-heritage.jpg",
+    category: "Investment",
+  },
+  {
+    slug: "european-market-expansion",
+    title: "International Partnership: Expanding European Markets",
+    excerpt:
+      "Nam Dat signs long-term export contracts with European partners. Vietnamese rubber products meet REACH and ISO standards. The agreement opens opportunities for 5,000 tons annual exports to premium markets.",
+    date: "December 1, 2024",
+    author: "Business Development",
+    image: "/industrial-rubber-plantation-aerial-view.jpg",
+    category: "Export",
+  },
 ]
 
 export default function NewsPage() {
@@ -61,12 +112,16 @@ export default function NewsPage() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto mb-20">
-            <div className="relative aspect-[16/9] rounded-3xl overflow-hidden shadow-2xl">
+            <div className="relative aspect-[16/9] rounded-3xl overflow-hidden shadow-2xl bg-muted">
               <Image
-                src={newsArticles[0].image || "/placeholder.svg"}
+                src={newsArticles[0].image || "/placeholder.jpg"}
                 alt={newsArticles[0].title}
                 fill
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
+                priority
+                quality={85}
+                unoptimized
               />
             </div>
             <div className="space-y-6">
@@ -96,45 +151,50 @@ export default function NewsPage() {
           {/* News Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {newsArticles.map((article) => (
-              <Card
-                key={article.slug}
-                className="group overflow-hidden border-none shadow-md hover:shadow-xl transition-all"
-              >
-                <div className="relative h-56 overflow-hidden">
-                  <Image
-                    src={article.image || "/placeholder.svg"}
-                    alt={article.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-primary text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
-                      {article.category}
-                    </span>
+              <Link href={`/news/${article.slug}`} key={article.slug} className="block">
+                <Card
+                  className="group overflow-hidden border-none shadow-md hover:shadow-xl transition-all cursor-pointer h-full"
+                >
+                  <div className="relative h-56 overflow-hidden bg-muted">
+                    <Image
+                      src={article.image || "/placeholder.jpg"}
+                      alt={article.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110 z-0"
+                      quality={85}
+                      unoptimized
+                      style={{ position: 'absolute', inset: 0 }}
+                    />
+                    <div className="absolute top-4 left-4 z-10">
+                      <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-primary text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
+                        {article.category}
+                      </span>
+                    </div>
                   </div>
-                </div>
-                <CardContent className="p-6 space-y-4">
-                  <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="h-3 w-3" />
-                      {article.date}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="h-3 w-3" />5 min read
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold group-hover:text-primary transition-colors line-clamp-2">
-                    {article.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{article.excerpt}</p>
-                  <Button variant="link" className="px-0 font-bold group/link" asChild>
-                    <Link href={`/news/${article.slug}`}>
-                      Read More{" "}
-                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/link:translate-x-1" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
+                  <CardContent className="p-6 space-y-4">
+                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                      <span className="flex items-center gap-1">
+                        <Calendar className="h-3 w-3" />
+                        {article.date}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="h-3 w-3" />5 min read
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold group-hover:text-primary transition-colors line-clamp-2">
+                      {article.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{article.excerpt}</p>
+                    <Button variant="link" className="px-0 font-bold group/link" asChild>
+                      <span>
+                        Read More{" "}
+                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/link:translate-x-1 inline" />
+                      </span>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>
